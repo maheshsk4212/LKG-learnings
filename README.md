@@ -2,7 +2,7 @@
 
 A small learning web app for an LKG child: English letters, phonics (letter sounds with 3 picture words each), Hindi letters (स्वर and all व्यंजन), numbers 1–50 and first words, all with pictures and voice.
 
-Phone voices can't say pure phonics sounds well. In ⚙ Settings → Fix sounds / record my voice, a parent can pick a better spelling or record their own voice for any phonics or Hindi letter sound. Recordings stay on that device.
+Phonics uses built-in clips of the real letter sounds (British English, no added "uh"), made with the open Kokoro voice (Apache-2.0). In ⚙ Settings → Fix sounds / record my voice, a parent can pick a better spelling or record their own voice for any phonics or Hindi letter sound. Recordings stay on that device.
 
 **Games:** Cards (say it), Point (tap what you hear), Picture / Count, What comes next (numbers), Recall (teach, wait 10 min, check), and Results.
 
