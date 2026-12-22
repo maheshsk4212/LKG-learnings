@@ -51,10 +51,10 @@ h1 span{color:var(--accent)}
 .sub{color:var(--soft);font-size:14px;margin:2px 0 0}
 .icon-btn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px;box-shadow:var(--shadow);white-space:nowrap}
 
-.subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.subjects{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
 .subj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:var(--shadow);min-width:0}
 .subj .b1{font-size:19px;font-weight:700;line-height:1.25;white-space:nowrap}
-.subj .cap{font-size:11px;color:var(--soft)}
+.subj .cap{font-size:11px;color:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .subj.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .subj.on .cap{color:#fff;opacity:.9}
 
@@ -89,6 +89,11 @@ h1 span{color:var(--accent)}
 .pair{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(16px,6vw,44px)}
 .emoji{line-height:1}
 .big.withpic .glyph,.big.withpic .emoji{font-size:var(--gp)}
+.phw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.phw .w{display:flex;flex-direction:column;align-items:center;background:var(--warm-soft);border-radius:14px;padding:6px 12px;min-width:80px}
+.phw .e{font-size:clamp(30px,8vmin,60px);line-height:1.15}
+.phw .t{font-size:20px;font-weight:700;color:var(--ink)}
+.phw .t b{color:var(--accent)}
 .word{margin-top:14px;font-size:24px;color:var(--warm);font-weight:700;background:var(--warm-soft);padding:6px 18px;border-radius:14px}
 
 /* number picture: rows of ten */
@@ -171,6 +176,12 @@ td.L{font-size:24px;font-weight:700;white-space:nowrap}
 .srow .play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-size:18px}
 .srow .opts{gap:6px}
 .srow .opt{padding:6px 11px;font-size:16px}
+.srow .rec{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:17px}
+.srow .rec.on{background:var(--miss);border-color:var(--miss);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.srow .del{flex:none;font-size:17px;padding:6px}
+.srow .mine{border-color:var(--good);color:var(--good)}
+.srow .mine.on{background:var(--good);color:#fff}
 dialog{overflow:auto;border:0;border-radius:24px;padding:0;max-width:520px;width:calc(100% - 32px);max-height:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(20,15,10,.4)}
 .dlg{padding:20px}
@@ -186,6 +197,10 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
 @keyframes fly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-180%) scale(1.3);opacity:0}}
 @media (max-width:420px){
   .sub{display:none}
+  .subj .cap{font-size:10px}
+  .subj .b1{font-size:16px}
+  .phw .w{padding:4px 8px;min-width:64px}
+  .phw .t{font-size:17px}
   #v-cards>.big{min-height:190px}
   .marks{grid-template-columns:1fr 1fr}
   .big{min-height:300px}
@@ -277,6 +292,10 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
   .plabel{display:none}
   .m{padding:10px 6px}
   .split .marks{gap:6px}
+  .phw{margin-top:6px;gap:6px}
+  .phw .w{padding:2px 8px;min-width:0}
+  .phw .e{font-size:24px}
+  .phw .t{font-size:14px}
   .split:not([hidden]){grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr);column-gap:14px}
   .split>.c-btns{flex-wrap:nowrap;gap:6px;margin-top:6px}
   .split .btn{padding:8px 12px;font-size:15px}
@@ -307,6 +326,7 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
 
   <div class="subjects" id="subjBar">
     <button class="subj" data-s="en"><span class="b1">ABC</span><span class="cap">Letters</span></button>
+    <button class="subj" data-s="ph"><span class="b1">s a t</span><span class="cap">Phonics</span></button>
     <button class="subj" data-s="hi"><span class="b1">अ आ</span><span class="cap">हिंदी अक्षर</span></button>
     <button class="subj" data-s="num"><span class="b1">123</span><span class="cap">Numbers</span></button>
     <button class="subj" data-s="wen"><span class="b1">cat</span><span class="cap">Words</span></button>
@@ -335,6 +355,7 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
     <div class="card big" id="cCard">
       <div class="pair"><div class="glyph" id="cGlyph"></div><div class="emoji" id="cPic" hidden></div></div>
       <div class="word" id="cWord" hidden></div>
+      <div class="phw" id="cPhw" hidden></div>
     </div>
     <div class="row center c-btns">
       <button class="btn round" id="cPrev" aria-label="Previous">◀</button>
@@ -417,6 +438,7 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
       <div class="card big" id="rtCard">
         <div class="pair"><div class="glyph" id="rtGlyph"></div><div class="emoji" id="rtPic"></div></div>
         <div class="word" id="rtWord"></div>
+        <div class="phw" id="rtPhw" hidden></div>
       </div>
       <div class="row center c-btns">
         <button class="btn" id="rtSay">🔊 Say again</button>
@@ -513,7 +535,7 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
         <button class="opt" id="testVoice">🔊 Test</button>
       </div>
       <p class="small" id="voiceInfo" style="margin:8px 0 0"></p>
-      <button class="btn" id="openSounds" style="margin-top:10px">🔊 Fix Hindi letter sounds</button>
+      <button class="btn" id="openSounds" style="margin-top:10px">🔊 Fix sounds / record my voice</button>
     </section>
     <div class="row" style="justify-content:flex-end">
       <button class="btn primary" id="closeSettings">Done</button>
@@ -523,8 +545,11 @@ input[type=text]{width:100%;margin-top:10px;padding:12px 14px;border-radius:12px
 
 <dialog id="sounds">
   <div class="dlg">
-    <h3>Fix Hindi letter sounds</h3>
-    <p class="small" style="margin:0 0 12px">Tap ▶ to hear a letter. If it sounds wrong, tap another option until it sounds right. ✏️ lets you type your own. Saved on this device.</p>
+    <div class="row between" style="margin-bottom:8px">
+      <h3 style="margin:0">Fix letter sounds</h3>
+      <div class="seg" id="fxSeg"><button data-f="ph">Phonics</button><button data-f="hi">हिंदी</button></div>
+    </div>
+    <p class="small" style="margin:0 0 12px">▶ plays the sound. If it sounds wrong, tap another option. <b>🎙 records your own voice</b> (tap, say the sound, it stops by itself) — the best way for phonics, as phone voices can't say pure letter sounds well. ✏️ type your own. Saved on this device only.</p>
     <div id="sndList"></div>
     <div class="row" style="justify-content:flex-end;margin-top:14px">
       <button class="btn" id="sndReset">Reset all</button>
@@ -549,8 +574,24 @@ const HI_LET=[
  ['श','शेर','🦁'],['ष','षट्कोण','⬡'],['स','सेब','🍎'],['ह','हाथी','🐘'],
  ['क्ष','क्षत्रिय','⚔️'],['त्र','त्रिशूल','🔱'],['ज्ञ','ज्ञान','📚'],['श्र','श्रमिक','👷']
 ];
-const WEN=[['cat','🐱'],['bat','🦇'],['hat','🎩'],['van','🚐'],['fan','🪭'],['bag','👜'],['map','🗺️'],['jam','🍓'],['ant','🐜'],
- ['pen','🖊️'],['bed','🛏️'],['hen','🐔'],['net','🥅'],['ten','🔟'],['egg','🥚'],['pig','🐷'],['fox','🦊'],['box','📦'],['dog','🐶'],['sun','☀️'],['bus','🚌'],['cup','☕']];
+const WEN_G={
+ a:[['cat','🐱'],['bat','🦇'],['hat','🎩'],['rat','🐀'],['van','🚐'],['fan','🪭'],['can','🥫'],['cap','🧢'],['bag','👜'],['map','🗺️'],['jam','🍓'],['ant','🐜']],
+ e:[['pen','🖊️'],['hen','🐔'],['ten','🔟'],['bed','🛏️'],['net','🥅'],['web','🕸️'],['jet','✈️'],['egg','🥚']],
+ i:[['pig','🐷'],['pin','📌'],['lip','👄'],['six','6️⃣'],['bin','🗑️'],['zip','🤐']],
+ o:[['dog','🐶'],['log','🪵'],['fox','🦊'],['box','📦'],['pot','🍲']],
+ u:[['sun','☀️'],['bus','🚌'],['cup','☕'],['bug','🐛'],['nut','🥜']]};
+const WEN=[].concat(...Object.values(WEN_G));
+/* Phonics: 3 picture words per letter. x is heard at the END of words. */
+const PHW={a:[['ant','🐜'],['apple','🍎'],['alligator','🐊']],b:[['ball','⚽'],['bat','🦇'],['bus','🚌']],c:[['cat','🐱'],['cup','☕'],['cake','🎂']],
+ d:[['dog','🐶'],['duck','🦆'],['drum','🥁']],e:[['egg','🥚'],['elephant','🐘'],['envelope','✉️']],f:[['fish','🐟'],['fan','🪭'],['frog','🐸']],
+ g:[['goat','🐐'],['gift','🎁'],['grapes','🍇']],h:[['hat','🎩'],['hen','🐔'],['horse','🐴']],i:[['insect','🐞'],['ink','🖋️'],['iguana','🦎']],
+ j:[['juice','🧃'],['jet','✈️'],['jeep','🚙']],k:[['kite','🪁'],['key','🔑'],['king','🤴']],l:[['lion','🦁'],['leaf','🍃'],['lemon','🍋']],
+ m:[['mango','🥭'],['moon','🌙'],['mouse','🐭']],n:[['nose','👃'],['nest','🪺'],['nut','🥜']],o:[['octopus','🐙'],['ox','🐂'],['orange','🍊']],
+ p:[['pig','🐷'],['pen','🖊️'],['parrot','🦜']],q:[['queen','👸'],['question','❓'],['quack','🦆']],r:[['rabbit','🐰'],['rat','🐀'],['rose','🌹']],
+ s:[['sun','☀️'],['sock','🧦'],['snake','🐍']],t:[['tiger','🐯'],['tap','🚰'],['tent','⛺']],u:[['umbrella','☂️'],['up','⬆️'],['uncle','👨']],
+ v:[['van','🚐'],['violin','🎻'],['volcano','🌋']],w:[['watch','⌚'],['web','🕸️'],['worm','🪱']],x:[['box','📦'],['fox','🦊'],['six','6️⃣']],
+ y:[['yo-yo','🪀'],['yak','🐃'],['yellow','💛']],z:[['zebra','🦓'],['zip','🤐'],['zoo','🦒']]};
+const PH_ALL='abcdefghijklmnopqrstuvwxyz'.split('');
 const WHI=[['घर','🏠'],['जल','💧'],['नल','🚰'],['फल','🍎'],['बस','🚌'],['कप','☕'],
  ['कमल','🪷'],['बतख','🦆'],['मटर','🫛'],['कलम','🖊️'],['मगर','🐊'],['शहर','🏙️'],['नमक','🧂'],['सड़क','🛣️'],['महल','🏰']];
 const ONES=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
@@ -559,13 +600,15 @@ function numName(n){if(n<20)return ONES[n];const t=Math.floor(n/10),o=n%10;retur
 
 const SUBJ={
   en:{label:'English letters',lang:'en',kind:'letter'},
+  ph:{label:'Phonics',lang:'en',kind:'letter'},
   hi:{label:'Hindi letters',lang:'hi',kind:'letter'},
   num:{label:'Numbers',lang:'en',kind:'num'},
   wen:{label:'English words',lang:'en',kind:'word'},
   whi:{label:'Hindi words',lang:'hi',kind:'word'}
 };
-const DATA={en:[],hi:[],num:[],wen:[],whi:[]};
+const DATA={en:[],ph:[],hi:[],num:[],wen:[],whi:[]};
 ALL.forEach(L=>DATA.en.push({k:L,word:ENW[L][0],pic:ENW[L][1]}));
+PH_ALL.forEach(l=>DATA.ph.push({k:l,word:PHW[l][0][0],pic:PHW[l][0][1],words:PHW[l],ends:l==='x'}));
 HI_LET.forEach(([k,w,p,f])=>DATA.hi.push({k,word:w,pic:p,inWord:f==='in'}));
 for(let n=1;n<=50;n++)DATA.num.push({k:String(n),word:numName(n),pic:''});
 WEN.forEach(([w,p])=>DATA.wen.push({k:w,word:w,pic:p}));
@@ -581,10 +624,11 @@ const SETS={
   hi:{all:['सभी अक्षर (51)',hk],vyan:['व्यंजन क – श्र (39)',sl('क','श्र')],swar:['स्वर अ – अं (12)',sl('अ','अं')],k1:['क – ञ',sl('क','ञ')],k2:['ट – न',sl('ट','न')],k3:['प – श्र',sl('प','श्र')]},
   num:{tricky:['Tricky: 12–15 + tens',['12','13','14','15','20','30','40','50']],tens:['Tens: 10 20 30 40 50',['10','20','30','40','50']],
        n10:['1 – 10',range(1,10)],n20:['11 – 20',range(11,20)],n30:['21 – 30',range(21,30)],n40:['31 – 40',range(31,40)],n50:['41 – 50',range(41,50)],all:['All 1 – 50',range(1,50)]},
-  wen:{a:['“a” words',['cat','bat','hat','van','fan','bag','map','jam','ant']],other:['e i o u words',['pen','bed','hen','net','ten','egg','pig','fox','box','dog','sun','bus','cup']],all:['All words',keys('wen')]},
+  ph:{all:['All a–z (26)',PH_ALL],g1:['s a t i p n',['s','a','t','i','p','n']],g2:['c k e h r m d',['c','k','e','h','r','m','d']],g3:['g o u l f b',['g','o','u','l','f','b']],g4:['j z w v y x q',['j','z','w','v','y','x','q']]},
+  wen:{a:['a: cat hat',WEN_G.a.map(x=>x[0])],e:['e: pen hen',WEN_G.e.map(x=>x[0])],i:['i: pig pin',WEN_G.i.map(x=>x[0])],o:['o: dog fox',WEN_G.o.map(x=>x[0])],u:['u: sun bus',WEN_G.u.map(x=>x[0])],all:['All words',keys('wen')]},
   whi:{two:['2 अक्षर  (घर, जल)',['घर','जल','नल','फल','बस','कप']],three:['3 अक्षर  (कमल)',['कमल','बतख','मटर','कलम','मगर','शहर','नमक','सड़क','महल']],all:['All words',keys('whi')]}
 };
-const DEF_SET={en:'all',hi:'all',num:'tricky',wen:'a',whi:'two'};
+const DEF_SET={en:'all',ph:'all',hi:'all',num:'tricky',wen:'a',whi:'two'};
 const LABEL={ok:'Said it',hint:'After hint',no:'Wrong',none:'No answer'};
 const MODES=['say','point','picture','next','recall'];
 
@@ -602,6 +646,7 @@ delete S.set;
 if(!SUBJ[S.subj])S.subj='en';
 function saveS(){store.set('lf_settings',S)}
 if((S.sv||0)<3){S.sets.en='all';S.sets.hi='all';S.sv=3;saveS()}
+Object.keys(DEF_SET).forEach(x=>{if(!SETS[x][S.sets[x]])S.sets[x]=DEF_SET[x]});
 
 let LOG=store.get('lf_log',[]);
 if(!Array.isArray(LOG))LOG=[];
@@ -635,26 +680,43 @@ function voiceFor(lang){
 }
 function checkHi(lang){if(lang==='hi'&&!warnedHi&&voices.length&&!voiceFor('hi')){warnedHi=true;toast('No Hindi voice on this device. Please read aloud.')}}
 function utter(txt,lang){const u=new SpeechSynthesisUtterance(txt);u.lang=lang==='hi'?'hi-IN':'en-IN';const v=voiceFor(lang);if(v)u.voice=v;u.rate=.82;u.pitch=1.1;return u}
+let curAudio=null;
+function stopAudio(){if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}}
+const isPunct=x=>typeof x==='string'&&/^[\s.,!?।]*$/.test(x);
+/* text for showing on screen: recorded parts show their letter */
+const ptext=x=>Array.isArray(x)?x.map(p=>typeof p==='string'?p:p.label).join(' ').replace(/\s+([,.?!])/g,'$1'):x;
+/* say() takes a string, or a list of parts (strings, or {audio} = a recording) */
 function say(txt,lang){
-  chainId++;
+  if(Array.isArray(txt)){
+    if(txt.some(p=>typeof p!=='string'))return sayChain(txt,lang);
+    txt=ptext(txt);
+  }
+  chainId++;stopAudio();
   if(!S.sound||!hasTTS)return;
   lang=lang||curLang();checkHi(lang);
   try{speechSynthesis.cancel();speechSynthesis.speak(utter(txt,lang))}catch(e){}
 }
-function hush(){chainId++;if(hasTTS){try{speechSynthesis.cancel()}catch(e){}}}
+function hush(){chainId++;stopAudio();if(hasTTS){try{speechSynthesis.cancel()}catch(e){}}}
 /* says a list one by one, calling onStep(index) for highlighting; onStep(-1) at end */
 function sayChain(list,lang,onStep){
-  const id=++chainId;lang=lang||curLang();
+  const id=++chainId;lang=lang||curLang();stopAudio();
   const useTTS=S.sound&&hasTTS;
   if(useTTS){checkHi(lang);try{speechSynthesis.cancel()}catch(e){}}
   let i=0;
   const step=()=>{
     if(id!==chainId){onStep&&onStep(-1);return}
     if(i>=list.length){onStep&&onStep(-1);return}
-    const idx=i++;onStep&&onStep(idx);
-    if(!useTTS){setTimeout(step,800);return}
-    let done=false;const fin=()=>{if(done)return;done=true;setTimeout(step,300)};
-    try{const u=utter(list[idx],lang);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,2600)}catch(e){fin()}
+    const idx=i++,it=list[idx];
+    if(isPunct(it)&&!onStep){step();return}
+    onStep&&onStep(idx);
+    let done=false;const fin=()=>{if(done)return;done=true;if(id===chainId)setTimeout(step,250)};
+    if(it&&typeof it==='object'){
+      if(!S.sound||!it.audio){setTimeout(fin,500);return}
+      try{const a=new Audio(it.audio);curAudio=a;a.onended=fin;a.onerror=fin;a.play().catch(fin);setTimeout(fin,6000)}catch(e){fin()}
+      return;
+    }
+    if(!useTTS||isPunct(it)){setTimeout(fin,isPunct(it)?100:700);return}
+    try{const u=utter(it,lang);u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,Math.max(2600,it.length*170))}catch(e){fin()}
   };
   step();
 }
@@ -667,23 +729,58 @@ const HI_ROMAN={'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','
  'क':'ka','ख':'kha','ग':'ga','घ':'gha','ङ':'nga','च':'cha','छ':'chha','ज':'ja','झ':'jha','ञ':'nya','ट':'ta','ठ':'tha','ड':'da','ढ':'dha','ड़':'ṛa','ढ़':'ṛha','ण':'ṇa',
  'त':'ta','थ':'tha','द':'da','ध':'dha','न':'na','प':'pa','फ':'pha','ब':'ba','भ':'bha','म':'ma','य':'ya','र':'ra','ल':'la','व':'va',
  'श':'sha','ष':'shha','स':'sa','ह':'ha','क्ष':'ksha','त्र':'tra','ज्ञ':'gya','श्र':'shra'};
-function hiSound(k){const m=S.hiSay||{};return m[k]||HI_SAY_DEF[k]||k}
-function hiOptions(k){
-  const o=[HI_SAY_DEF[k]||k,k+'ऽ',k,k+k];
-  if(HI_ROMAN[k])o.push(HI_ROMAN[k]);
-  const cur=hiSound(k);if(!o.includes(cur))o.unshift(cur);
+/* Phonics sounds for the phone voice. Pure sounds are hard for phone voices,
+   so these are close spellings; the parent can change them or record their own. */
+const PH_SAY={a:'ah',b:'buh',c:'kuh',d:'duh',e:'eh',f:'fuh',g:'guh',h:'huh',i:'ih',j:'juh',k:'kuh',l:'luh',m:'mmm',
+ n:'nuh',o:'aw',p:'puh',q:'kwuh',r:'ruh',s:'sss',t:'tuh',u:'uh',v:'vuh',w:'wuh',x:'ks',y:'yuh',z:'zuh'};
+const PH_ALT={a:['a','aa','æ'],e:['e','ehh'],i:['i','ihh'],o:['o','ah','oh'],u:['u','uhh'],c:['k'],q:['kw','kwa'],x:['ex','x'],y:['ye']};
+const SND_DEF={hi:HI_SAY_DEF,ph:PH_SAY};
+const SND_LANG={hi:'hi',ph:'en'};
+function sayMap(sub){return (sub==='hi'?S.hiSay:S.phSay)||{}}
+function setPref(sub,k,v){const key=sub==='hi'?'hiSay':'phSay';S[key]=Object.assign({},S[key]||{},{[k]:v});saveS()}
+function sndText(sub,k){const v=sayMap(sub)[k];return (v&&v!=='@rec')?v:(SND_DEF[sub][k]||k)}
+function usesRec(sub,k){return sayMap(sub)[k]==='@rec'&&!!REC[sub+':'+k]}
+/* one letter's sound: a recording if the parent made one, else text for the phone voice */
+function sndPart(sub,k){return usesRec(sub,k)?{audio:REC[sub+':'+k],label:k}:sndText(sub,k)}
+function hiSound(k){return sndText('hi',k)}
+function sndOptions(sub,k){
+  let o;
+  if(sub==='hi'){o=[HI_SAY_DEF[k]||k,k+'ऽ',k,k+k];if(HI_ROMAN[k])o.push(HI_ROMAN[k])}
+  else{o=[PH_SAY[k]].concat(PH_ALT[k]||[]);if(!'aeiou'.includes(k))o.push(k+'uh',k.repeat(3),k);}
+  const cur=sndText(sub,k);if(!o.includes(cur))o.unshift(cur);
   return [...new Set(o)].slice(0,5);
 }
+/* ---- recordings of the parent's voice (IndexedDB, this device only) ---- */
+let REC={};
+let _db=null;
+function idb(){return _db||(_db=new Promise((res,rej)=>{try{const r=indexedDB.open('lf_audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('rec');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
+async function recLoadAll(){
+  try{const db=await idb();await new Promise(res=>{const q=db.transaction('rec','readonly').objectStore('rec').openCursor();q.onsuccess=()=>{const c=q.result;if(c){REC[c.key]=URL.createObjectURL(c.value);c.continue()}else res()};q.onerror=res})}catch(e){}
+}
+async function recPut(key,blob){
+  try{const db=await idb();await new Promise((res,rej)=>{const t=db.transaction('rec','readwrite');t.objectStore('rec').put(blob,key);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+  catch(e){toast('Could not save the recording');return false}
+  if(REC[key])URL.revokeObjectURL(REC[key]);REC[key]=URL.createObjectURL(blob);return true;
+}
+async function recDel(key){
+  try{const db=await idb();await new Promise(res=>{const t=db.transaction('rec','readwrite');t.objectStore('rec').delete(key);t.oncomplete=res;t.onerror=res})}catch(e){}
+  if(REC[key])URL.revokeObjectURL(REC[key]);delete REC[key];
+}
+recLoadAll();
 function soundOut(glyphEl,k,withWord){
   const g=graphemes(k);
-  const parts=g.map(x=>S.subj==='wen'?x.toUpperCase():(IDX.hi[x]?hiSound(x):x));
+  const parts=g.map(x=>S.subj==='wen'?(IDX.ph[x.toLowerCase()]?sndPart('ph',x.toLowerCase()):x):(IDX.hi[x]?sndPart('hi',x):x));
   if(withWord)parts.push(k);
   const spans=[...glyphEl.querySelectorAll('span')];
   sayChain(parts,curLang(),i=>{spans.forEach((s,j)=>s.classList.toggle('lit',i>=0&&(i===j||i>=g.length)))});
 }
 function phrase(t,k){
   const s=S.subj,it=item(k);
-  if(s==='hi'){const h=hiSound(k);return {full:`${h}.`,point:`${h}. ${h} कहाँ है?`,pic:`${it.word}. ${it.word} किस अक्षर से शुरू होता है?`,yes:`शाबाश! ${h}.`,no:`यह ${h} है.`}[t]}
+  if(s==='hi'){const h=sndPart('hi',k);return {full:[h],point:[h,'.',h,'कहाँ है?'],pic:`${it.word}. ${it.word} किस अक्षर से शुरू होता है?`,yes:['शाबाश!',h],no:['यह है',h]}[t]}
+  if(s==='ph'){
+    const h=sndPart('ph',k),w=(current==='picture'&&qTarget===k&&qWord)?qWord:it.word;
+    return {full:[h,',',h,',',w],point:['Which letter says',h,'?'],pic:`${w}. Which letter makes the first sound in ${w}?`,yes:['Yes!',h,',',w],no:['This one says',h]}[t];
+  }
   if(s==='whi')return {full:k,point:`${k}. ${k} कहाँ लिखा है?`,pic:'इस चित्र का शब्द कौन सा है?',yes:`शाबाश! ${k}.`,no:`यह ${k} है.`}[t];
   if(s==='num'){
     const n=+k,tn=Math.floor(n/10),o=n%10;
@@ -717,18 +814,29 @@ function setGlyph(el,k){
   el.lang=curLang();
 }
 function fillPic(el,k){if(S.subj==='num')el.innerHTML=frameHTML(+k);else el.textContent=item(k).pic}
+/* phonics: 3 picture words with the letter's sound coloured */
+function fillPhw(el,k){
+  const it=item(k);
+  el.innerHTML=it.words.map(([w,p])=>{
+    const i=it.ends?w.lastIndexOf(k):w.indexOf(k);
+    const t=i<0?w:w.slice(0,i)+'<b>'+w[i]+'</b>'+w.slice(i+1);
+    return '<div class="w">'+(S.pics?'<span class="e">'+p+'</span>':'')+'<span class="t">'+t+'</span></div>';
+  }).join('');
+}
+function phTeach(k){const it=item(k),h=sndPart('ph',k),ws=it.words.map(x=>x[0]);
+  return it.ends?[h,',',h,'.',ws.join(', '),'.','They end with',h]:[h,',',h,'.',...ws.flatMap(w=>[w,','])];}
 function hintLabel(k){
   if(S.subj==='num'){const n=+k,t=Math.floor(n/10),o=n%10;return n<10?'':(t+(t===1?' ten':' tens')+(o?' + '+o:''))}
-  if(kind()==='word')return '';
+  if(kind()==='word'||S.subj==='ph')return '';
   const it=item(k);
   return it.inWord?it.word+' में '+k:it.word;
 }
 function setMarks(box){
   const K=kind(),b=box.querySelectorAll('.m');
   b[0].textContent=K==='word'?'Read it ✓':'Said it ✓';
-  b[2].textContent=K==='word'?'Read it wrong':K==='num'?'Said other number':'Said other letter';
+  b[2].textContent=K==='word'?'Read it wrong':K==='num'?'Said other number':S.subj==='ph'?'Said other sound':'Said other letter';
 }
-function askLine(){const K=kind();return 'Grown-up: ask “'+(K==='word'?'Can you read this word?':K==='num'?'What number is this?':'What is this letter?')+'” Then tap what he did.'}
+function askLine(){const K=kind();return 'Grown-up: ask “'+(K==='word'?'Can you read this word?':K==='num'?'What number is this?':S.subj==='ph'?'What sound does this letter make?':'What is this letter?')+'” Then tap what he did.'}
 
 /* ================= SUBJECTS & TABS ================= */
 let current='cards';
@@ -789,6 +897,7 @@ function renderCard(){
   card.classList.toggle('withpic',showPic);
   $('cPic').hidden=!showPic;if(showPic)fillPic($('cPic'),k);
   const lbl=hintLabel(k);$('cWord').textContent=lbl;$('cWord').hidden=!(cHint&&lbl);
+  const ph=S.subj==='ph'&&cHint;$('cPhw').hidden=!ph;if(ph)fillPhw($('cPhw'),k);
   $('cCount').textContent=(cIdx+1)+' of '+cDeck.length;
   $('cSay').textContent=kind()==='word'?'🔊 Read it':'🔊 Say it';
   $('cPlabel').textContent=askLine();setMarks($('cMarks'));
@@ -807,7 +916,8 @@ $('cHintBtn').onclick=()=>{
   const k=cDeck[cIdx],K=kind();
   if(K==='letter'&&!item(k).word){toast('No picture word for this letter');return}
   cHint=true;renderCard();
-  if(K==='letter'){const it=item(k);say(it.inWord&&S.subj==='hi'?`${it.word}. ${it.word} में ${hiSound(k)}.`:it.word)}
+  if(S.subj==='ph')say(phTeach(k));
+  else if(K==='letter'){const it=item(k);say(it.inWord&&S.subj==='hi'?[it.word+'.',it.word,'में',sndPart('hi',k)]:it.word)}
   else if(K==='num')say(+k<10?'Count the dots.':'Count the tens.','en');
   else soundOut($('cGlyph'),k,false);
 };
@@ -879,8 +989,8 @@ function popTarget(queue,last,src){
 let pQueue=[],pTarget=null;
 function nextPoint(){
   pTarget=popTarget(pQueue,pTarget,deck);
-  $('pAns').textContent='“'+phrase('point',pTarget)+'”';$('pAns').hidden=true;$('pPeek').textContent='show';
-  $('pNote').textContent=kind()==='word'?'He hears the word and finds it. No reading aloud needed.':'He only needs to tap. No talking needed.';
+  $('pAns').textContent='“'+ptext(phrase('point',pTarget))+'”';$('pAns').hidden=true;$('pPeek').textContent='show';
+  $('pNote').textContent=kind()==='word'?'He hears the word and finds it. No reading aloud needed.':S.subj==='ph'?'He hears the sound and taps the letter. No talking needed.':'He only needs to tap. No talking needed.';
   fillGrid($('pGrid'),pTarget,'point',()=>{if(current==='point')nextPoint()});
   setTimeout(()=>{if(current==='point')say(phrase('point',pTarget))},300);
 }
@@ -889,21 +999,23 @@ $('pPeek').onclick=()=>{const h=$('pAns').hidden;$('pAns').hidden=!h;$('pPeek').
 $('pSkip').onclick=()=>{if($('pGrid').dataset.lock)return;rec('point',pTarget,'none');nextPoint()};
 
 /* ================= PICTURE / COUNT ================= */
-let qQueue=[],qTarget=null;
+let qQueue=[],qTarget=null,qWord='';
 function picDeck(){
   let d=deck();
-  const ok=k=>item(k).word&&!item(k).inWord;
+  const ok=k=>item(k).word&&!item(k).inWord&&!item(k).ends;
   if(kind()==='letter'){d=d.filter(ok);if(!d.length)d=keys(S.subj).filter(ok)}
   return d;
 }
 function nextPic(){
   qTarget=popTarget(qQueue,qTarget,picDeck);
   const K=kind(),el=$('qPic');
+  let pic=item(qTarget).pic;qWord=item(qTarget).word;
+  if(S.subj==='ph'){const w=item(qTarget).words[Math.floor(Math.random()*item(qTarget).words.length)];qWord=w[0];pic=w[1]}
   if(K==='num')el.innerHTML=frameHTML(+qTarget);
-  else el.textContent=S.pics?item(qTarget).pic:'👂';
+  else el.textContent=S.pics?pic:'👂';
   pop(el);
-  $('qText').textContent=K==='num'?'How many? Tap the number.':K==='word'?'Which word is this picture?':(S.pics?'Which letter does it start with?':'Listen. Which letter does it start with?');
-  $('qAns').textContent=K==='letter'?item(qTarget).word+' → '+qTarget:qTarget;
+  $('qText').textContent=K==='num'?'How many? Tap the number.':K==='word'?'Which word is this picture?':S.subj==='ph'?(S.pics?'Which letter makes the first sound?':'Listen. Which letter makes the first sound?'):(S.pics?'Which letter does it start with?':'Listen. Which letter does it start with?');
+  $('qAns').textContent=K==='letter'?qWord+' → '+qTarget:qTarget;
   $('qAns').hidden=true;$('qPeek').textContent='show';
   fillGrid($('qGrid'),qTarget,'picture',()=>{if(current==='picture')nextPic()});
   setTimeout(()=>{if(current==='picture')say(phrase('pic',qTarget))},300);
@@ -926,7 +1038,7 @@ $('nSay').onclick=sayNext;
 $('nSkip').onclick=()=>{if($('nGrid').dataset.lock)return;rec('next',nTarget,'none');nextNext()};
 
 /* ================= RECALL ================= */
-const R_DEF={en:['D','M'],hi:['क','म'],num:['20','30'],wen:['cat','dog'],whi:['घर','जल']};
+const R_DEF={en:['D','M'],ph:['s','a'],hi:['क','म'],num:['20','30'],wen:['cat','dog'],whi:['घर','जल']};
 let R=store.get('lf_recall2',null);
 if(!R||typeof R!=='object'){R={};const old=store.get('lf_recall',null);if(old&&old.letters)R.en={letters:old.letters,taught:old.taught}}
 Object.keys(R_DEF).forEach(s=>{if(!R[s]||!Array.isArray(R[s].letters))R[s]={letters:R_DEF[s].slice(),taught:null}});
@@ -934,7 +1046,7 @@ let rStep='pick',rIdx=0,rTimer=null,rSaid=false,rPick=R[S.subj].letters.slice();
 const RS=()=>R[S.subj];
 function saveR(){store.set('lf_recall2',R)}
 function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' hours ago';const d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
-function teachSay(k){if(kind()==='word')soundOut($('rtGlyph'),k,true);else say(phrase('full',k))}
+function teachSay(k){if(kind()==='word')soundOut($('rtGlyph'),k,true);else if(S.subj==='ph')say(phTeach(k));else say(phrase('full',k))}
 function renderRecall(){
   ['pick','teach','wait','check','done'].forEach(s=>$('r-'+s).hidden=s!==rStep);
   clearInterval(rTimer);
@@ -953,6 +1065,7 @@ function renderRecall(){
     const showPic=S.pics&&hasPic(k);
     card.classList.toggle('withpic',showPic);$('rtPic').hidden=!showPic;if(showPic)fillPic($('rtPic'),k);
     const lbl=hintLabel(k);$('rtWord').textContent=lbl;$('rtWord').hidden=!lbl;
+    $('rtPhw').hidden=S.subj!=='ph';if(S.subj==='ph')fillPhw($('rtPhw'),k);
     $('rtCount').textContent='Teaching '+(rIdx+1)+' of '+RS().letters.length;
     $('rtNext').textContent=rIdx===RS().letters.length-1?'Done ▶':'Next ▶';
     teachSay(k);
@@ -997,9 +1110,9 @@ function renderResults(){
   const list=dayMode==='today'?mine.filter(e=>e.day===today()):mine;
   const days=[...new Set(mine.map(e=>e.day))];
   $('dayInfo').textContent=SUBJ[s].label+(days.length?' · practised on '+days.length+(days.length===1?' day':' days'):'');
-  const L1={letter:'Says the name',num:'Says the number',word:'Reads the word'}[K];
+  const L1=s==='ph'?'Says the sound':{letter:'Says the name',num:'Says the number',word:'Reads the word'}[K];
   const L2={letter:'Points to it',num:'Points to it',word:'Finds the word'}[K];
-  const L3={letter:'Picture → letter',num:'Counts',word:'Picture → word'}[K];
+  const L3=s==='ph'?'Picture → first sound':{letter:'Picture → letter',num:'Counts',word:'Picture → word'}[K];
   $('sL1').textContent=L1;$('sL2').textContent=L2;$('sL3').textContent=L3;
   const rows={},tot={say:[0,0],point:[0,0],picture:[0,0]};
   list.forEach(e=>{
@@ -1025,7 +1138,7 @@ function renderResults(){
   $('tableWrap').innerHTML=html+'</tbody></table>';
   if(flagged.length){
     $('flag').hidden=false;
-    const head={letter:'Can point to it, but can\'t say the name:',num:'Can point to it, but can\'t say the number:',word:'Can find the word when he hears it, but can\'t read it yet:'}[K];
+    const head=s==='ph'?'Can point to it, but can\'t say the sound:':{letter:'Can point to it, but can\'t say the name:',num:'Can point to it, but can\'t say the number:',word:'Can find the word when he hears it, but can\'t read it yet:'}[K];
     $('flag').innerHTML='<b>'+head+'</b> '+flagged.join(', ')+'. He knows how it looks, but finding the name is hard. Share this with the therapist.';
   }else $('flag').hidden=true;
 }
@@ -1050,29 +1163,72 @@ $('exportBtn').onclick=()=>{
 };
 $('clearBtn').onclick=()=>{if(confirm('Delete all saved answers for all subjects? This cannot be undone.')){LOG=[];store.set('lf_log',LOG);renderResults();toast('Cleared')}};
 
-/* ================= HINDI SOUND FIXER ================= */
+/* ================= SOUND FIXER + RECORDER ================= */
+let fxSub='ph',recState=null;
+function playSnd(sub,k){say([sndPart(sub,k)],SND_LANG[sub])}
+async function startRec(sub,k){
+  if(recState){stopRec();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('Recording is not supported in this browser');return}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+  catch(e){toast('Please allow the microphone to record');return}
+  hush();
+  const chunks=[],mr=new MediaRecorder(stream),key=sub+':'+k;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    clearTimeout(recState&&recState.timer);recState=null;
+    const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+    if(blob.size<600){toast('Too short. Tap 🎙 and try again.');renderSounds();return}
+    if(await recPut(key,blob)){setPref(sub,k,'@rec');toast('Saved your voice for '+k);renderSounds();playSnd(sub,k)}
+  };
+  mr.start();
+  recState={key,mr,timer:setTimeout(stopRec,2500)};
+  renderSounds();
+}
+function stopRec(){if(recState){clearTimeout(recState.timer);try{if(recState.mr.state!=='inactive')recState.mr.stop()}catch(e){}}}
 function renderSounds(){
-  const box=$('sndList');box.innerHTML='';
-  keys('hi').forEach(k=>{
-    const row=document.createElement('div');row.className='srow';
-    const l=document.createElement('span');l.className='sl';l.lang='hi';l.textContent=k;row.appendChild(l);
+  document.querySelectorAll('#fxSeg button').forEach(b=>b.classList.toggle('on',b.dataset.f===fxSub));
+  const sub=fxSub,lang=SND_LANG[sub],box=$('sndList');box.innerHTML='';
+  keys(sub).forEach(k=>{
+    const key=sub+':'+k,row=document.createElement('div');row.className='srow';
+    const l=document.createElement('span');l.className='sl';l.lang=lang;l.textContent=k;row.appendChild(l);
     const pl=document.createElement('button');pl.className='play';pl.textContent='▶';pl.setAttribute('aria-label','Play '+k);
-    pl.onclick=()=>say(hiSound(k),'hi');row.appendChild(pl);
+    pl.onclick=()=>playSnd(sub,k);row.appendChild(pl);
     const ops=document.createElement('div');ops.className='opts';
-    const cur=hiSound(k);
-    hiOptions(k).forEach(o=>{
-      const b=document.createElement('button');b.className='opt'+(o===cur?' on':'');b.textContent=o;b.lang='hi';
-      b.onclick=()=>{S.hiSay=Object.assign({},S.hiSay||{},{[k]:o});saveS();say(o,'hi');renderSounds()};
+    const mineOn=usesRec(sub,k),cur=mineOn?null:sndText(sub,k);
+    if(REC[key]){
+      const m=document.createElement('button');m.className='opt mine'+(mineOn?' on':'');m.textContent='🎤 My voice';
+      m.onclick=()=>{setPref(sub,k,'@rec');playSnd(sub,k);renderSounds()};ops.appendChild(m);
+    }
+    sndOptions(sub,k).forEach(o=>{
+      const b=document.createElement('button');b.className='opt'+(o===cur?' on':'');b.textContent=o;b.lang=lang;
+      b.onclick=()=>{setPref(sub,k,o);say(o,lang);renderSounds()};
       ops.appendChild(b);
     });
     const ed=document.createElement('button');ed.className='opt';ed.textContent='✏️';ed.setAttribute('aria-label','Type your own');
-    ed.onclick=()=>{const v=prompt('How should the voice say '+k+'?',cur);if(v&&v.trim()){S.hiSay=Object.assign({},S.hiSay||{},{[k]:v.trim()});saveS();say(v.trim(),'hi');renderSounds()}};
-    ops.appendChild(ed);row.appendChild(ops);box.appendChild(row);
+    ed.onclick=()=>{const v=prompt('How should the voice say '+k+'?',sndText(sub,k));if(v&&v.trim()){setPref(sub,k,v.trim());say(v.trim(),lang);renderSounds()}};
+    ops.appendChild(ed);row.appendChild(ops);
+    const rc=document.createElement('button');const on=recState&&recState.key===key;
+    rc.className='rec'+(on?' on':'');rc.textContent=on?'⏹':'🎙';rc.setAttribute('aria-label',on?'Stop':'Record '+k);
+    rc.onclick=()=>startRec(sub,k);row.appendChild(rc);
+    if(REC[key]){
+      const d=document.createElement('button');d.className='del';d.textContent='🗑';d.setAttribute('aria-label','Delete my recording');
+      d.onclick=async()=>{await recDel(key);if(sayMap(sub)[k]==='@rec')setPref(sub,k,'');renderSounds()};row.appendChild(d);
+    }
+    box.appendChild(row);
   });
 }
-$('openSounds').onclick=()=>{renderSounds();$('sounds').showModal()};
+document.querySelectorAll('#fxSeg button').forEach(b=>b.onclick=()=>{stopRec();fxSub=b.dataset.f;renderSounds();$('sndList').scrollTop=0});
+$('openSounds').onclick=()=>{fxSub=(S.subj==='hi'||S.subj==='whi')?'hi':'ph';renderSounds();$('sounds').showModal()};
 $('sndDone').onclick=()=>$('sounds').close();
-$('sndReset').onclick=()=>{if(confirm('Go back to the default sounds for all Hindi letters?')){S.hiSay={};saveS();renderSounds()}};
+$('sounds').addEventListener('close',()=>{stopRec();hush()});
+$('sndReset').onclick=async()=>{
+  const name=fxSub==='hi'?'Hindi letters':'phonics';
+  if(!confirm('Go back to the default sounds for all '+name+'? Your recordings for '+name+' will be deleted.'))return;
+  for(const k of keys(fxSub))if(REC[fxSub+':'+k])await recDel(fxSub+':'+k);
+  if(fxSub==='hi')S.hiSay={};else S.phSay={};saveS();renderSounds();
+};
 
 /* ================= SETTINGS ================= */
 function renderSettings(){
@@ -1102,7 +1258,7 @@ document.querySelectorAll('#soundOpts [data-snd]').forEach(b=>b.onclick=()=>{S.s
 $('testVoice').onclick=()=>{
   if(!hasTTS){toast('Voice is not supported in this browser');return}
   const old=S.sound;S.sound=true;
-  if(curLang()==='hi')say(hiSound('इ')+'. '+hiSound('क')+'.','hi');else say('D. D for Dog. 30.','en');
+  if(curLang()==='hi')say([sndPart('hi','इ'),'.',sndPart('hi','क')],'hi');else if(S.subj==='ph')say(phTeach('s'),'en');else say('D. D for Dog. 30.','en');
   S.sound=old;
 };
 

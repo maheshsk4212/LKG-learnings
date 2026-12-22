@@ -1,6 +1,8 @@
 # Letter Friends
 
-A small learning web app for an LKG child: English letters, Hindi letters (स्वर and all व्यंजन), numbers 1–50 and first words, all with pictures and voice.
+A small learning web app for an LKG child: English letters, phonics (letter sounds with 3 picture words each), Hindi letters (स्वर and all व्यंजन), numbers 1–50 and first words, all with pictures and voice.
+
+Phone voices can't say pure phonics sounds well. In ⚙ Settings → Fix sounds / record my voice, a parent can pick a better spelling or record their own voice for any phonics or Hindi letter sound. Recordings stay on that device.
 
 **Games:** Cards (say it), Point (tap what you hear), Picture / Count, What comes next (numbers), Recall (teach, wait 10 min, check), and Results.
 
